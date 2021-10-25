@@ -6,3 +6,6 @@ where 192.168.2.1 was the ISP IP address.
 Once this is done, go into OSPF config ( `` router ospf [number] `` ) and enter the following commands:
 `` default-information originate `` and
 `` redistribute ospf [number] ``
+
+## Configuring BGP
+To configure BGP, first define the router instance with `` router bgp [AS number] ``. Then, target a specific peer (adjacent router) to connect to via BGP with `` (config-router) neighbor [peer ip] remote-as [peer AS number] ``. Finally, share the network information for **every network your router is connected to** with `` (config-router) network [network address] mask [subnet mask] ``. Repeat this for every network the router is connected to, including the connection between the router and its peer.
