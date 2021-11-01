@@ -3,8 +3,17 @@ Before configuring IPSEC, you have to configure default routes between your rout
 
 # Configuring Routers
 **NOTE: You need to do this for EACH router, not just one.**
+
 ## Access-list config
 `router(config)# access-list number permit ip src_net src_mask_wildcard dst_net dst_mask_wildcard` 
 * `number` is any number above 100 to identify the list.
 * `src_net` is the private network the router is connected to
 * `dst_net` is the destination _private_ network
+
+## IKE Phase 1
+* R1(config)# crypto isakmp policy 10
+* R1(config-isakmp)# encryption aes 256
+* R1(config-isakmp)# authentication pre-share
+* R1(config-isakmp)# group 5
+* R1(config-isakmp)# exit
+* R1(config)# crypto isakmp key NET330 address public_ip_of_destination_router
