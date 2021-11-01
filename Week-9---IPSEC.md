@@ -35,5 +35,5 @@ Here you bind the crypto map you just made to the interface the router will comm
 * R1(config-if)# crypto map VPN-MAP
 
 ## Testing & Conclusion
-As a reminder, make sure to do this on **both** routers so it will work properly.
+As a reminder, make sure to do this on **both** routers so it will work properly.  
 To test that everything is working properly, ping devices on each private network from the other network and run the command `show crypto ipsec sa`, which should now be populated with data.
