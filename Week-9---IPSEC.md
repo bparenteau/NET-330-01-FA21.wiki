@@ -4,7 +4,7 @@ Before configuring IPSEC, you have to configure default routes between your rout
 # Configuring Routers
 **NOTE: You need to do this for EACH router, not just one.**
 ## Access-list config
-`router(config)# access-list _number_ permit ip _src_net_ _src_mask_wildcard_ _dst_net_ _dst_mask_wildcard_` 
+`router(config)# access-list number permit ip src_net src_mask_wildcard dst_net dst_mask_wildcard` 
 * `number` is any number above 100 to identify the list.
 * `src_net` is the private network the router is connected to
 * `dst_net` is the destination _private_ network
