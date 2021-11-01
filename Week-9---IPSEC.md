@@ -18,10 +18,10 @@ Before configuring IPSEC, you have to configure default routes between your rout
 * R1(config-isakmp)# exit
 * R1(config)# crypto isakmp key NET330 address public_ip_of_destination_router
 
-##IKE Phase 2 - IPsec policy
-Create the transform-set VPN-SET for encryption settings
+## IKE Phase 2 - IPsec policy
+### Create the transform-set VPN-SET for encryption settings
 * `R1(config)# crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac`
-Create the crypto map VPN-MAP
+### Create the crypto map VPN-MAP
 * R1(config)# crypto map VPN-MAP 10 ipsec-isakmp
 * R1(config-crypto-map)# description VPN connection to Middlebury
 * R1(config-crypto-map)# set peer pub_ip_middlebury_router
