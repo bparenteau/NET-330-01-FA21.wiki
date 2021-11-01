@@ -23,8 +23,17 @@ Before configuring IPSEC, you have to configure default routes between your rout
 * `R1(config)# crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac`
 ### Create the crypto map VPN-MAP
 * R1(config)# crypto map VPN-MAP 10 ipsec-isakmp
-* R1(config-crypto-map)# description VPN connection to Middlebury
-* R1(config-crypto-map)# set peer pub_ip_middlebury_router
+* R1(config-crypto-map)# description VPN connection to [other network]
+* R1(config-crypto-map)# set peer pub_ip_destination_router
 * R1(config-crypto-map)# set transform-set VPN-SET
 * R1(config-crypto-map)# match address number_of_access-list_set_above
 * R1(config-crypto-map)# exit
+
+## Create the crypto map on the outgoing interface
+Here you bind the crypto map you just made to the interface the router will communicate externally with.
+* R1(config)# interface FastEthernet 0/0
+* R1(config-if)# crypto map VPN-MAP
+
+## Testing & Conclusion
+As a reminder, make sure to do this on **both** routers so it will work properly.
+To test that everything is working properly, ping devices on each private network from the other network and run the command `show crypto ipsec sa`, which should now be populated with data.
