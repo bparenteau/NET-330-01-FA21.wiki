@@ -1,5 +1,6 @@
 ## Default Routes
-Before configuring IPSEC, you have to configure default routes between your routers. To do this, use the command `ip route 0.0.0.0 0.0.0.0 x` where x is the address of the next hop.
+Before configuring IPSEC, you have to configure default routes between your routers.  
+To do this, use the command `ip route 0.0.0.0 0.0.0.0 x` where x is the address of the next hop.
 
 # Configuring Routers
 **NOTE: You need to do this for EACH router, not just one.**
